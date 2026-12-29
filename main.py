@@ -500,7 +500,7 @@ print(df_hasil)
 
 
 # ==========================================
-# GRAFIK PERBANDINGAN
+# GRAFIK PERBANDINGAN (LINE CHART)
 # ==========================================
 
 import matplotlib.pyplot as plt
@@ -510,37 +510,37 @@ kategori = ["Harga", "Rating"]
 top_down = [6.9824, 5.5078]
 bottom_up = [6.5177, 5.4258]
 
-x = range(len(kategori))
-width = 0.35
-
 plt.figure(figsize=(9, 5))
 
-plt.bar(
-    [i - width/2 for i in x],
+# Grafik garis Top-Down
+plt.plot(
+    kategori,
     top_down,
-    width,
+    marker="o",
+    linewidth=2,
     label="Top-Down"
 )
 
-plt.bar(
-    [i + width/2 for i in x],
+# Grafik garis Bottom-Up
+plt.plot(
+    kategori,
     bottom_up,
-    width,
+    marker="o",
+    linewidth=2,
     label="Bottom-Up"
 )
 
+# Pengaturan grafik
 plt.xlabel("Kriteria Pengurutan")
 plt.ylabel("Waktu Eksekusi (detik)")
 plt.title("Perbandingan Merge Sort Top-Down dan Bottom-Up")
 
-plt.xticks(list(x), kategori)
 plt.legend()
-plt.grid(axis="y", alpha=0.3)
+plt.grid(True, linestyle="--", alpha=0.3)
 
 plt.tight_layout()
 
-plt.savefig("grafik_benchmark.png")
+plt.savefig("grafik_benchmark.png", dpi=300)
 plt.show()
 
-print("Grafik berhasil disimpan!")
-
+print("Grafik garis berhasil disimpan!")
